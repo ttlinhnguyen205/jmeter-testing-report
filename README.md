@@ -6,7 +6,6 @@ Trong bài thực hành này, sinh viên nghiên cứu công cụ kiểm thử h
 
 Apache JMeter là công cụ mã nguồn mở phổ biến dùng để thực hiện **Performance Testing**, **Load Testing** và đánh giá khả năng phản hồi của hệ thống thông qua việc mô phỏng nhiều request gửi tới server.
 
----
 
 ## 2. Môi trường và công cụ sử dụng
 
@@ -27,7 +26,6 @@ screenshots/         → ảnh chụp kết quả thực nghiệm
 README.md            → báo cáo bài thực hành
 ```
 
----
 
 ## 3. Quá trình thực hiện
 
@@ -43,7 +41,7 @@ java -version
 
 Sau khi cài đặt hoàn tất, kiểm tra version để đảm bảo Java hoạt động bình thường trên GitHub Codespaces.
 
----
+
 
 ### 3.2 Cài đặt Apache JMeter
 
@@ -63,7 +61,6 @@ Kiểm tra cài đặt:
 ./jmeter/bin/jmeter -v
 ```
 
----
 
 ### 3.3 Tạo Test Plan
 
@@ -89,7 +86,6 @@ Thông số cấu hình:
 
 Mục tiêu của cấu hình này là mô phỏng nhiều request được gửi liên tục trong khoảng thời gian ngắn để quan sát hiệu năng phản hồi của hệ thống.
 
----
 
 ### 3.4 Chạy kiểm thử
 
@@ -109,7 +105,6 @@ Sau khi hoàn thành, JMeter sinh ra:
 * `result.jtl` : file lưu dữ liệu thực nghiệm
 * `html-report/` : báo cáo HTML tự động
 
----
 
 ## 4. Kết quả kiểm thử
 
@@ -121,7 +116,7 @@ Dashboard hiển thị các thông số tổng quan của bài kiểm thử như
 
 Kết quả cho thấy bài test hoạt động ổn định, toàn bộ request được thực hiện thành công.
 
----
+
 
 ### 4.2 Statistics
 
@@ -146,7 +141,7 @@ Trong quá trình thực hiện kiểm thử, hệ thống đã xử lý thành 
 
 Ngoài ra, **Throughput khoảng 41 requests/second** cho thấy hệ thống có khả năng xử lý request ổn định trong quá trình thực hiện bài test.
 
----
+
 
 ### 4.3 Response Times Over Time
 
@@ -156,7 +151,7 @@ Biểu đồ **Response Times Over Time** dùng để theo dõi sự thay đổi
 
 Do bài test được cấu hình chạy trong thời gian ngắn nên JMeter gom dữ liệu theo granularity 1 phút, dẫn tới số lượng điểm dữ liệu hạn chế. Tuy nhiên, biểu đồ vẫn phản ánh được sự ổn định của response time trong suốt quá trình chạy test.
 
----
+
 
 ### 4.4 Transactions Per Second
 
@@ -166,7 +161,7 @@ Biểu đồ **Transactions Per Second** mô tả số lượng transaction đư
 
 Kết quả cho thấy hệ thống duy trì được tốc độ xử lý transaction ổn định trong điều kiện tải được thiết lập. Điều này cho thấy khả năng xử lý request của hệ thống tương đối tốt đối với workload của bài kiểm thử.
 
----
+
 
 ### 4.5 Terminal Output
 
@@ -183,7 +178,6 @@ Một số thông số đáng chú ý:
 
 Kết quả này phù hợp với dữ liệu được hiển thị trong HTML Report.
 
----
 
 ## 5. Nhận xét và đánh giá
 
@@ -201,7 +195,7 @@ Tuy nhiên, bài kiểm thử hiện tại mới ở mức cơ bản với thờ
 * workload mô phỏng
 * stress/load testing phức tạp hơn
 
----
+
 
 ## 6. Kết luận
 
