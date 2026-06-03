@@ -1,1 +1,210 @@
-# jmeter-testing-report
+# Lab – Apache JMeter Testing using GitHub Codespaces
+
+## 1. Giới thiệu
+
+Trong bài thực hành này, sinh viên nghiên cứu công cụ kiểm thử hiệu năng **Apache JMeter** và triển khai môi trường làm việc trên **GitHub Codespaces**. Mục tiêu của bài thực hành là tìm hiểu quy trình tạo Test Plan, thực hiện kiểm thử tải cơ bản bằng command line và phân tích báo cáo HTML do JMeter sinh ra.
+
+Apache JMeter là công cụ mã nguồn mở phổ biến dùng để thực hiện **Performance Testing**, **Load Testing** và đánh giá khả năng phản hồi của hệ thống thông qua việc mô phỏng nhiều request gửi tới server.
+
+---
+
+## 2. Môi trường và công cụ sử dụng
+
+Môi trường thực hiện:
+
+* GitHub Repository
+* GitHub Codespaces
+* Ubuntu Linux Environment
+* Java OpenJDK 17
+* Apache JMeter 5.6.3
+
+Cấu trúc thư mục của project:
+
+```text
+jmeter-tests/        → chứa file Test Plan (.jmx)
+results/             → chứa file kết quả và HTML report
+screenshots/         → ảnh chụp kết quả thực nghiệm
+README.md            → báo cáo bài thực hành
+```
+
+---
+
+## 3. Quá trình thực hiện
+
+### 3.1 Cài đặt Java
+
+Apache JMeter yêu cầu môi trường Java Runtime để hoạt động. Tiến hành cài đặt Java OpenJDK:
+
+```bash
+sudo apt update
+sudo apt install -y openjdk-17-jdk
+java -version
+```
+
+Sau khi cài đặt hoàn tất, kiểm tra version để đảm bảo Java hoạt động bình thường trên GitHub Codespaces.
+
+---
+
+### 3.2 Cài đặt Apache JMeter
+
+Tải Apache JMeter từ website chính thức và giải nén:
+
+```bash
+wget https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-5.6.3.tgz
+
+tar -xvzf apache-jmeter-5.6.3.tgz
+
+mv apache-jmeter-5.6.3 jmeter
+```
+
+Kiểm tra cài đặt:
+
+```bash
+./jmeter/bin/jmeter -v
+```
+
+---
+
+### 3.3 Tạo Test Plan
+
+File kiểm thử được lưu tại:
+
+```text
+jmeter-tests/test-google.jmx
+```
+
+Bài kiểm thử sử dụng **HTTP GET Request** gửi tới:
+
+```text
+https://example.com
+```
+
+Thông số cấu hình:
+
+* Number of Threads (Users): **20**
+* Ramp-up Time: **10 giây**
+* Loop Count: **20**
+* Protocol: **HTTPS**
+* Method: **GET**
+
+Mục tiêu của cấu hình này là mô phỏng nhiều request được gửi liên tục trong khoảng thời gian ngắn để quan sát hiệu năng phản hồi của hệ thống.
+
+---
+
+### 3.4 Chạy kiểm thử
+
+JMeter được chạy ở chế độ **Non-GUI Mode** để phù hợp với môi trường GitHub Codespaces.
+
+Lệnh thực thi:
+
+```bash
+./jmeter/bin/jmeter -n \
+-t jmeter-tests/test-google.jmx \
+-l results/result.jtl \
+-e -o results/html-report
+```
+
+Sau khi hoàn thành, JMeter sinh ra:
+
+* `result.jtl` : file lưu dữ liệu thực nghiệm
+* `html-report/` : báo cáo HTML tự động
+
+---
+
+## 4. Kết quả kiểm thử
+
+### 4.1 Dashboard tổng quan
+
+![Dashboard](screenshots/dashboard.png)
+
+Dashboard hiển thị các thông số tổng quan của bài kiểm thử như APDEX Score, số lượng request, response time trung bình, throughput và tỷ lệ lỗi.
+
+Kết quả cho thấy bài test hoạt động ổn định, toàn bộ request được thực hiện thành công.
+
+---
+
+### 4.2 Statistics
+
+![Statistics](screenshots/statistics.png)
+
+Kết quả thống kê thu được:
+
+* Total Samples: **400**
+* Error Rate: **0.00%**
+* Average Response Time: **≈ 21 ms**
+* Minimum Response Time: **11 ms**
+* Maximum Response Time: **427 ms**
+* Throughput: **≈ 41 requests/second**
+
+### Phân tích kết quả Statistics
+
+Trong quá trình thực hiện kiểm thử, hệ thống đã xử lý thành công **400 requests** mà không xuất hiện lỗi.
+
+**Error Rate = 0.00%** cho thấy toàn bộ request đều được server phản hồi thành công.
+
+**Average Response Time ≈ 21 ms** phản ánh thời gian phản hồi tương đối thấp trong môi trường thử nghiệm, cho thấy hệ thống đáp ứng nhanh đối với lượng tải được thiết lập.
+
+Ngoài ra, **Throughput khoảng 41 requests/second** cho thấy hệ thống có khả năng xử lý request ổn định trong quá trình thực hiện bài test.
+
+---
+
+### 4.3 Response Times Over Time
+
+![Response Time](screenshots/response_time.png)
+
+Biểu đồ **Response Times Over Time** dùng để theo dõi sự thay đổi của thời gian phản hồi theo thời gian thực thi bài kiểm thử.
+
+Do bài test được cấu hình chạy trong thời gian ngắn nên JMeter gom dữ liệu theo granularity 1 phút, dẫn tới số lượng điểm dữ liệu hạn chế. Tuy nhiên, biểu đồ vẫn phản ánh được sự ổn định của response time trong suốt quá trình chạy test.
+
+---
+
+### 4.4 Transactions Per Second
+
+![Transactions Per Second](screenshots/transactions_per_second.png)
+
+Biểu đồ **Transactions Per Second** mô tả số lượng transaction được xử lý theo thời gian.
+
+Kết quả cho thấy hệ thống duy trì được tốc độ xử lý transaction ổn định trong điều kiện tải được thiết lập. Điều này cho thấy khả năng xử lý request của hệ thống tương đối tốt đối với workload của bài kiểm thử.
+
+---
+
+### 4.5 Terminal Output
+
+![Terminal Output](screenshots/terminal.png)
+
+Terminal Output xác nhận quá trình chạy JMeter đã hoàn thành thành công.
+
+Một số thông số đáng chú ý:
+
+* Tổng số requests: **400**
+* Throughput: **≈ 40 requests/second**
+* Average Response Time: **≈ 21 ms**
+* Error Count: **0**
+
+Kết quả này phù hợp với dữ liệu được hiển thị trong HTML Report.
+
+---
+
+## 5. Nhận xét và đánh giá
+
+Thông qua bài thực hành có thể rút ra một số nhận xét:
+
+* Apache JMeter hỗ trợ hiệu quả cho việc kiểm thử hiệu năng thông qua cơ chế mô phỏng nhiều request đồng thời.
+* Chế độ **Non-GUI Mode** phù hợp với môi trường cloud development như GitHub Codespaces.
+* Báo cáo HTML của JMeter cung cấp nhiều thông tin hữu ích như APDEX, Statistics, Throughput và Response Time.
+* Trong bài thực nghiệm, hệ thống phản hồi tốt với thời gian phản hồi thấp và tỷ lệ lỗi bằng 0.
+
+Tuy nhiên, bài kiểm thử hiện tại mới ở mức cơ bản với thời gian chạy tương đối ngắn. Để đánh giá sâu hơn có thể tăng:
+
+* số lượng thread (users)
+* thời gian chạy test
+* workload mô phỏng
+* stress/load testing phức tạp hơn
+
+---
+
+## 6. Kết luận
+
+Qua bài thực hành, sinh viên đã thực hiện thành công việc cài đặt và sử dụng Apache JMeter trên GitHub Codespaces, xây dựng Test Plan, chạy kiểm thử bằng command line và phân tích báo cáo kết quả.
+
+Bài thực hành giúp làm quen với quy trình kiểm thử hiệu năng cơ bản và tạo nền tảng cho các bài toán **Load Testing** và **Performance Analysis** trong các dự án thực tế.
