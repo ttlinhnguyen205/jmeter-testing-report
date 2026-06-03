@@ -202,3 +202,14 @@ Tuy nhiên, bài kiểm thử hiện tại mới ở mức cơ bản với thờ
 Qua bài thực hành, sinh viên đã thực hiện thành công việc cài đặt và sử dụng Apache JMeter trên GitHub Codespaces, xây dựng Test Plan, chạy kiểm thử bằng command line và phân tích báo cáo kết quả.
 
 Bài thực hành giúp làm quen với quy trình kiểm thử hiệu năng cơ bản và tạo nền tảng cho các bài toán **Load Testing** và **Performance Analysis** trong các dự án thực tế.
+
+## 7. Tài liệu tham khảo
+
+1. Video hướng dẫn JMeter do giảng viên cung cấp:
+https://www.youtube.com/watch?v=NTyY8wKSvik
+
+2. Apache JMeter Official Documentation:
+https://jmeter.apache.org/
+
+3. JMeter User Manual:
+https://jmeter.apache.org/usermanual/index.html
