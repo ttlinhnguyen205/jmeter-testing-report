@@ -6,11 +6,10 @@ Trong bài thực hành này, sinh viên nghiên cứu công cụ kiểm thử h
 
 Apache JMeter là công cụ mã nguồn mở phổ biến dùng để thực hiện **Performance Testing**, **Load Testing** và đánh giá khả năng phản hồi của hệ thống thông qua việc mô phỏng nhiều request gửi tới server.
 
----
 
 ## 2. Môi trường và công cụ sử dụng
 
-Môi trường thực hiện:
+### 2.1 Môi trường thực hiện
 
 * GitHub Repository
 * GitHub Codespaces
@@ -18,7 +17,20 @@ Môi trường thực hiện:
 * Java OpenJDK 17
 * Apache JMeter 5.6.3
 
-Cấu trúc thư mục của project:
+### 2.2 Môi trường kiểm thử
+
+| Thành phần       | Giá trị             |
+| ---------------- | ------------------- |
+| Công cụ kiểm thử | Apache JMeter 5.6.3 |
+| Môi trường chạy  | GitHub Codespaces   |
+| Hệ điều hành     | Ubuntu Linux        |
+| Website kiểm thử | https://example.com |
+| Kiểu kiểm thử    | Load Testing        |
+| Phương thức      | GET                 |
+| Protocol         | HTTPS               |
+| Endpoint         | /                   |
+
+### 2.3 Cấu trúc thư mục project
 
 ```text
 jmeter-tests/        → chứa file Test Plan (.jmx)
@@ -27,7 +39,6 @@ screenshots/         → ảnh chụp kết quả thực nghiệm
 README.md            → báo cáo bài thực hành
 ```
 
----
 
 ## 3. Quá trình thực hiện
 
@@ -105,7 +116,6 @@ Sau khi hoàn thành, JMeter sinh ra:
 * `result.jtl` : file lưu dữ liệu thực nghiệm
 * `html-report/` : báo cáo HTML tự động
 
----
 
 ## 4. Nội dung đã học về JMeter
 
@@ -156,7 +166,6 @@ Trong bài thực hành, HTML Report được sử dụng để theo dõi:
 
 Các thành phần này hỗ trợ phân tích hiệu năng hệ thống một cách trực quan và thuận tiện hơn.
 
----
 
 ## 5. Kết quả kiểm thử
 
@@ -222,8 +231,6 @@ Một số thông số đáng chú ý:
 
 Kết quả này phù hợp với dữ liệu hiển thị trong HTML Report.
 
----
-
 ## 6. Nhận xét và đánh giá
 
 Thông qua bài thực hành có thể rút ra một số nhận xét:
@@ -242,7 +249,6 @@ Tuy nhiên, bài kiểm thử hiện tại mới ở mức cơ bản với thờ
 * workload mô phỏng
 * stress/load testing phức tạp hơn
 
----
 
 ## 7. Kết luận
 
@@ -250,7 +256,6 @@ Qua bài thực hành, sinh viên đã thực hiện thành công việc cài đ
 
 Bài thực hành giúp làm quen với quy trình kiểm thử hiệu năng cơ bản và tạo nền tảng cho các bài toán **Load Testing** và **Performance Analysis** trong các dự án thực tế.
 
----
 
 ## 8. Tài liệu tham khảo
 
